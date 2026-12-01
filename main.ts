@@ -1,16 +1,17 @@
 // Token Radar v3 entry (Node 22, standard library only).
 //
-// Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>),
-// scores every early protocol with model v3 (radar-3: ridge value x empirical-Bayes odds - cost),
-// writes the ranked board to /output/board.json, copies dashboard/ and screenshots/ to /output,
-// and writes /output/dossier.json with the vendored make.fun library.
+// Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores every
+// early protocol with model v3 (radar-3: ridge value x empirical-Bayes odds - cost), writes
+// the ranked board to /output/board.json, the dashboard data to /output/data.js, copies
+// dashboard/ and screenshots/ to /output, and writes /output/dossier.json with the vendored
+// make.fun library (vendor/makefun-board.ts, byte for byte the scorer's own copy).
 //
-// The model runs the pipeline twice and requires identical boards (determinism is asserted
-// in lib/model.ts buildRadar, and the board sha256 is printed in the dashboard's integrity strip).
+// The model builds the pipeline twice inside one run and refuses to continue unless the two
+// boards are identical; the board sha256 is printed in the dashboard's integrity strip.
 //
-// SCREENSHOT NOTE: The 3 screenshots in screenshots/ are PLACEHOLDERS from the starter.
-// Fresh screenshots of THIS dashboard (views #radar, #evidence, #farm at 1440x900) must be taken
-// via a browser before any submission. The coordinator must replace these before Gate B.
+// SCREENSHOT NOTE: the 3 screenshots in screenshots/ are PLACEHOLDERS from the starter kit.
+// Fresh screenshots of THIS dashboard (views #radar, #evidence, #farm at 1440x900, JPEG) must
+// replace them before any submission, or the dossier stays over the 600 KB tie-break target.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p /tmp/radar-out && MAKEFUN_OUTPUT_DIR=/tmp/radar-out node main.ts --input /path/to/snapshot.json
@@ -23,12 +24,12 @@ import { buildDossier } from './vendor/makefun-board.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 
-/** The scorer's own caps (reference/gate.json): the text cap shapes the bytes, the rest refuse. */
+/** The scorer's own caps: the text cap shapes the bytes, the rest only refuse. */
 const TEXT_MAX_BYTES = 65_536;
 const SCREENSHOT_CAPS = { max: 4, max_bytes: 524_288 };
 const IMAGE_NAME = /^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$/;
 
-/** --name <value> out of the arguments, or the fallback. */
+/** The value of --name <value>, or the fallback when the flag is absent. */
 function arg(name: string, fallback: string): string {
   const at = process.argv.indexOf(`--${name}`);
   if (at >= 0 && at + 1 < process.argv.length) return process.argv[at + 1]!;
@@ -77,7 +78,7 @@ copyFiles(join(here, 'dashboard'), join(out, 'dashboard'));
 const shots = copyFiles(join(here, 'screenshots'), join(out, 'screenshots'));
 if (shots.length < 3) {
   process.stderr.write(
-    `token radar: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 3, the board, a detail view and a filtered view\n`,
+    `token radar: screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 3, one per dashboard view\n`,
   );
   process.exit(1);
 }
@@ -98,10 +99,11 @@ writeFileSync(
   }),
 );
 
+const skipN = board.length - radar.kpis.farm_rows - radar.lanes.watch;
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ` +
     `${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside), ` +
-    `${radar.kpis.farm_rows} FARM / ${radar.lanes.watch} WATCH / ${board.length - radar.kpis.farm_rows - radar.lanes.watch} SKIP, ` +
+    `${radar.kpis.farm_rows} FARM / ${radar.lanes.watch} WATCH / ${skipN} SKIP, ` +
     `board sha256 ${radar.board_sha256.slice(0, 8)}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ` +
     `${join(out, 'dashboard')} (3 files), ${join(out, 'screenshots')} (${shots.length} images) ` +

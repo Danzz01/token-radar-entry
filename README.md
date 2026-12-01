@@ -6,15 +6,18 @@ and writes a ranked board, a static dashboard, and a dossier.
 
 ## Model (radar-3)
 
-- **Value:** ridge regression of log(mcap) on 128 clean token-bearing peers (λ=100, 18 features:
-  log TVL, winsorised log1p(change_7d/100), log age, category and chain effects with shrinkage).
-  Held-out: LOO ×3.66, walk-forward ×2.51 forward / ×3.73 reversed (baseline category-median ×4.89 / ×4.85).
-  Placebo (random column, 5 seeds): mean ΔLOO −0.007 — no material effect, dropped.
+- **Value:** ridge regression of log(mcap) on 128 clean token-bearing peers (λ=100).
+  Continuous terms pass a two-test ablation (LOO + walk-forward) to stay in the deployed
+  model: log TVL kept; momentum and log age dropped; category/chain dummies kept as shrunk
+  groups; placebo dropped (mean ΔLOO −0.02, no material effect).
+  Held-out (deployed): LOO ×3.64, walk-forward ×2.85 forward / ×3.55 reversed
+  (baseline category-median ×4.89 / ×4.85).
 - **Odds:** beta-binomial empirical Bayes P(has a token | category × age band), prior = global rate.
-  LOO AUC and 5-bin calibration are computed at runtime and shown on the dashboard.
+  LOO AUC 0.63, max calibration error 0.03 (5 bins).
 - **EV:** P(launch) × per-wallet airdrop value − cost (gas + capital + time at $25/h).
-  Verdicts: FARM (net ≥ $25/h and odds ≥ 0.30), WATCH (EV > 0), SKIP (else).
+  Verdicts: FARM (net ≥ $25/h and odds ≥ 0.25), WATCH (EV > 0 or odds ≥ 0.15), SKIP (else).
 - **Board:** 178 rows — 40/40 watchlist plus every below-floor early protocol. Lanes total 758.
+  Result: 5 FARM / 111 WATCH / 62 SKIP; median net/hour $9.66; total EV $9,715.
 - **Integrity strip:** 8 cells on the dashboard, all computed at runtime (758/758 accounted,
   40/40 watchlist, change_7d read as percent, determinism sha256, held-out terms, odds calibration,
   runtime, board size). The pipeline runs twice and requires identical boards.
