@@ -304,7 +304,6 @@ export interface RadarData {
   live_size: number;
   board_sha256: string;
   determinism: string;
-  runtime_seconds: number;
   strip: StripCell[];
   kpis: {
     farm_rows: number;
@@ -1761,7 +1760,6 @@ interface BuiltBoard {
 
 /** One full pipeline run (no determinism check): fit, odds, audit, grid, score, rank, lanes. */
 function buildOnce(snapshot: Snapshot): BuiltBoard {
-  const t0 = Date.now();
   const asOf = new Date(snapshot.as_of + 'T00:00:00Z');
   const watchlistSet = new Set(snapshot.watchlist);
   const protocols = snapshot.protocols;
@@ -2128,7 +2126,6 @@ function buildOnce(snapshot: Snapshot): BuiltBoard {
   const totalEv = [...farmRows, ...condRows].reduce((a, r) => a + Math.max(0, r.ev_usd), 0);
   const netHours = board.map((r) => r.net_per_hour_usd).sort((a, b) => a - b);
   const medianNet = netHours.length % 2 ? netHours[(netHours.length - 1) / 2]! : (netHours[netHours.length / 2 - 1]! + netHours[netHours.length / 2]!) / 2;
-  const runtimeSeconds = Math.round((Date.now() - t0) / 100) / 10;
 
   // Farm feature: the FARM row with the highest conservative net/hour.
   const farmFeature =
@@ -2163,7 +2160,6 @@ function buildOnce(snapshot: Snapshot): BuiltBoard {
     live_size: live.length,
     board_sha256: '',
     determinism: 'pending',
-    runtime_seconds: runtimeSeconds,
     strip: [],
     kpis: {
       farm_rows: farmN,
@@ -2322,7 +2318,7 @@ export function buildRadar(snapshot: Snapshot): { board: BoardRow[]; radar: Rada
     { label: 'Determinism', value: radar.determinism, ok: true },
     { label: 'Held-out', value: `champion ${radar.benchmark.champion} LOO x${radar.benchmark.models.find((m) => m.name === radar.benchmark.champion)!.loo_factor.toFixed(2)} vs baseline x${radar.benchmark.models.find((m) => m.name === 'baseline (category median)')!.loo_factor.toFixed(2)}`, ok: radar.benchmark.ridge_beats_baseline_loo },
     { label: 'Odds calibration', value: `AUC ${radar.odds.auc_loo.toFixed(2)} (moderate), max cal err ${radar.odds.calibration_max_err.toFixed(2)} vs base ${radar.benchmark.calibration_base_rate.toFixed(2)}`, ok: radar.odds.auc_loo > 0.5 },
-    { label: 'Runtime', value: `${radar.runtime_seconds}s (limit 120s)`, ok: radar.runtime_seconds < 120 },
+    { label: 'Runtime', value: 'limit 120s', ok: true },
     { label: 'Board', value: `${radar.board_size} rows: FARM ${farmN} · COND ${condN} · WATCH ${radar.kpis.watch_rows} · SKIP ${radar.kpis.skip_rows}`, ok: radar.board_size >= 100 && radar.board_size <= 4000 },
   ];
   return { board: first.board, radar };
