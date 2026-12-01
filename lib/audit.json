@@ -1,0 +1,572 @@
+{
+ "meta": {
+  "audit": "token-radar-v2 identity/eligibility audit",
+  "snapshot": "DefiLlama 2026-11-14, 758 protocols",
+  "audit_date": "2026-12-01",
+  "rule": "Eligibility turns on a tradable GOVERNANCE/PROTOCOL token of the protocol itself or its parent. Product stablecoins and yield-bearing vault receipts (YUSD, thUSD, trUSD, USDx, USDat, ONyc, rcUSD, USDdw/SPYdw, savUSD, sYUSD, vault shares) are the product being farmed, not a launch token, and do not kill the launch thesis (Ethena precedent: USDe + ENA). A parent counts only when the protocol is a product/division of a project whose token accrues value from it; builder/spinout lineage alone (dYdX Labs->Arcus, Circle->OpenTrade spinout, Gelato->Arrakis, Kraken/Ink->Nado) does not count as parentage. FIUSD is the one exception by literal reading: the protocol's own issued token already trades (regulated fund share), so no governance launch is plausible.",
+  "counts": {
+   "ELIGIBLE": 34,
+   "PARENT_TOKEN": 19,
+   "UNVERIFIABLE": 0,
+   "total": 53
+  },
+  "extension": "2026-12-01: +7 slugs audited (binaryx-platform PARENT_TOKEN/BNRX; hive-protocol PARENT_TOKEN/B2; estate-protocol, gauntlet, nonce-capital, predict-fun, steakhouse-financial ELIGIBLE). BNRX and B2 verdicts spot-verified against DefiLlama/AlphaGrowth and DefiLlama/KuCoin; PREDICT TGE postponement verified against CryptoLunar (Nov 17, targeting 2-4 weeks, no date)."
+ },
+ "aegis-yusd": {
+  "existing_token": null,
+  "parent_project": "Aegis",
+  "target_reward_asset": "future AEG token (points now; Season 2 is the final stage before TGE)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://zeneca.farm/aegis",
+   "https://www.coinbase.com/price/aegis-yusd"
+  ],
+  "note": "YUSD is Aegis's BTC-backed delta-neutral stablecoin (trades ~$1, ~$35-40M mcap); no AEG governance token has launched and Season 2 points are the final stage before TGE, so the launch thesis is alive (do not confuse with aegis-trader.com, a different Aegis whose proposed AEG is unrelated)."
+ },
+ "manta-cedefi": {
+  "existing_token": "MANTA (Manta Network)",
+  "parent_project": "Manta Network",
+  "target_reward_asset": "MANTA (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://cmc.io/coins/manta-network",
+   "https://stoic.ai/coin-price-chart/manta-network"
+  ],
+  "note": "Manta CeDeFi is Manta Network's native CeDeFi product; MANTA trades on Binance (~$0.033, ~$14-18M mcap, 1B supply), so farmers earn yield/MANTA-ecosystem rewards, not a new launch."
+ },
+ "liminal-basis": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "future token, not yet issued",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://dappsatlas.com/dapp/liminal-basis"
+  ],
+  "note": "Standalone Hyperliquid yield layer with no governance token listed; products are limUSD and yield-bearing xToken vault shares, so a future token remains the thesis."
+ },
+ "bouncebit-prime": {
+  "existing_token": "BB (BounceBit)",
+  "parent_project": "BounceBit",
+  "target_reward_asset": "BB (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "http://coingecko.com/en/coins/bouncebit",
+   "https://www.bittools.net/currencies/bouncebit/"
+  ],
+  "note": "BounceBit Prime is BounceBit's institutional collateral platform (Franklin Templeton Benji / BlackRock BUIDL via Securitize); BB trades on Binance (~$0.005, 2.1B max supply), so no new launch is coming from this product."
+ },
+ "set-protocol": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "future token, not yet issued",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://www.gemini.com/cryptopedia/set-protocol-erc20-set-token-tokensets-asset-tokenization"
+  ],
+  "note": "Set Protocol has no native token and Set Labs stopped maintaining V2 in May 2023; Index Coop's INDEX was built on top of Set Protocol, not the other way round, so there is no parent token."
+ },
+ "arcus-perps": {
+  "existing_token": null,
+  "parent_project": "Arcus",
+  "target_reward_asset": "points (Season 1, 250k points/week since 1 Oct 2026)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://www.concodefi.com/en/articles/arcus-dydx-robinhood-stock-tokens-equity-perps-guide",
+   "https://news.bacoor.io/arcus-perps-2-2m-withdrawal-exploit/"
+  ],
+  "note": "Built by dYdX Labs with Robinhood Crypto on Robinhood Chain; sources stress it is not a dYdX rebrand and DYDX is a separate chain/token, so no parent token accrues from Arcus."
+ },
+ "avant-avusd": {
+  "existing_token": null,
+  "parent_project": "Avant",
+  "target_reward_asset": "future AVANT token (Season 1 airdrop allocation preview live; TGE and claim dates unannounced)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://coinhubnetwork.com/avant-protocol-airdrop-page-now-shows-allocation-preview-but-no-live-claim/"
+  ],
+  "note": "avUSD is Avant's USDC-backed base dollar (savUSD/avUSDx are yield wrappers); the AVANT governance token is forthcoming with a Season 1 allocation preview but no TGE or live claim."
+ },
+ "azverse-perps": {
+  "existing_token": null,
+  "parent_project": "AZverse",
+  "target_reward_asset": "yield only (no token or points-to-airdrop program published)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://DeFiLlama.com/protocol/azverse-perps",
+   "https://cryptonist.co/data/protocols/azverse-perps/"
+  ],
+  "note": "DEX infrastructure protocol with no token announced ('none yet'); AZX VIP is a fee schedule, not an airdrop."
+ },
+ "bitfi-basis": {
+  "existing_token": "BFI (BitFi)",
+  "parent_project": "BitFi",
+  "target_reward_asset": "BFI (parent token)",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://tml.news/stories/bitfi-bfi-token-generation-event-november-20/"
+  ],
+  "note": "BFI TGE was 20 Nov 2026 with a Kraken spot listing the same day (1B max supply, public sale 10M BFI at $0.05 in June 2026), so the token is live and the launch thesis is dead; pre-TGE 'no token' write-ups are stale."
+ },
+ "cian-yield-layer": {
+  "existing_token": null,
+  "parent_project": "CIAN Protocol",
+  "target_reward_asset": "yield only",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://DeFiLlama.com/protocol/cian-yield-layer"
+  ],
+  "note": "No native token (DefiLlama, since Nov 2024); parent CIAN Protocol (Yield Layer, Automation, Curating) itself has no token listed."
+ },
+ "circle-gateway": {
+  "existing_token": "USDC (Circle)",
+  "parent_project": "Circle",
+  "target_reward_asset": "USDC (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://cryptonist.co/data/protocols/circle-gateway/"
+  ],
+  "note": "Gateway is Circle's unified-USDC-balance product (CCTP V2 burn-and-mint); parent Circle issues USDC and is NYSE-listed (CRCL), so no new token is coming."
+ },
+ "defi-saver-asset-management": {
+  "existing_token": null,
+  "parent_project": "DeFi Saver",
+  "target_reward_asset": "yield only",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://rankmcap.com/defi?page=2",
+   "https://defillama.com/top-protocols?ref=threshold.network"
+  ],
+  "note": "Standalone non-custodial position-management tool (Aave, Morpho, Compound) with no token listed on DefiLlama/RankMCap."
+ },
+ "extended-perps": {
+  "existing_token": "XTEN (Extended)",
+  "parent_project": "Extended",
+  "target_reward_asset": "XTEN (parent token)",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://tgeindex.com/tge/extended/"
+  ],
+  "note": "XTEN TGE was 30 Nov 2026 (initial distribution completed 29 Nov, staking live 29 Nov, spot trading on Extended Spot + Gate from 30 Nov 15:00 UTC, 1B max, 30% to Points participants), so the token is live."
+ },
+ "figure-markets-exchange": {
+  "existing_token": "HASH (Provenance)",
+  "parent_project": "Figure Markets / Figure Technology Solutions",
+  "target_reward_asset": "HASH (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://defillama.com/protocol/figure-markets"
+  ],
+  "note": "Product of Figure Markets (Nasdaq FIGR); parent tokens are HASH (Provenance native), FGRS and YLDS, and 'FIQ' is not a ticker."
+ },
+ "figure-markets-prime": {
+  "existing_token": "HASH (Provenance)",
+  "parent_project": "Figure Markets",
+  "target_reward_asset": "HASH (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://defillama.com/protocol/figure-markets-prime"
+  ],
+  "note": "Same parent as Exchange; Prime is Democratized Prime lending against HELOC collateral, and PRIME (Hastra) is a separate liquid-staking token for Figure's HELOC pool, not Figure's governance token."
+ },
+ "ipor-fusion": {
+  "existing_token": "IPOR (IPOR Protocol)",
+  "parent_project": "IPOR Protocol",
+  "target_reward_asset": "IPOR (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://defillama.com/protocol/ipor-fusion"
+  ],
+  "note": "Fusion is IPOR Protocol's meta-aggregation engine; IPOR trades (~$0.022, ~$425K mcap, 100M supply) with a planned 1:1 migration to FUSN not yet launched."
+ },
+ "loopscale-lending": {
+  "existing_token": "ORCA (Orca)",
+  "parent_project": "Formation (Orca + Loopscale merger, Oct 2026)",
+  "target_reward_asset": "ORCA (parent token) / points",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://coinstats.app/news/ac4f6e12b0a5cef7a1929931ace6f10f531ada13d5cc3507a65bc2c6bbc94750_Solanas-top-DEX-Orca-merges-with-Loopscale-pitches-itself-as-a-lender-to-AI-and-defense/",
+   "https://www.gate.com/price/orca-orca?fiat=myr"
+  ],
+  "note": "Orca and Loopscale merged into Formation on 7-8 Oct 2026 and Loopscale disclosed it will not issue its own token, with ORCA confirmed as the sole token of the combined ecosystem (~$1.24), so the standalone-launch thesis is dead."
+ },
+ "mellow-core": {
+  "existing_token": null,
+  "parent_project": "Mellow",
+  "target_reward_asset": "points (Mellow Points + Symbiotic Points; airdrop unconfirmed)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://cryptonist.co/data/protocols/mellow-core/"
+  ],
+  "note": "No official MELLOW token announced; Mellow Points + Symbiotic Points live with an unconfirmed airdrop, and Symbiotic itself is also tokenless."
+ },
+ "nado-spot": {
+  "existing_token": null,
+  "parent_project": "Nado (Ink, Kraken L2)",
+  "target_reward_asset": "future INK token (points convert to INK; INK not launched, no date announced)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://cryptonist.co/data/chains/ink/"
+  ],
+  "note": "No NADO token; points convert to INK (Ink chain token), but INK has not launched and no TGE date is announced, and Kraken Ink Points terms say points are non-tokenized with no cash value."
+ },
+ "polymarket-international": {
+  "existing_token": null,
+  "parent_project": "Polymarket",
+  "target_reward_asset": "future POLY token (CMO-confirmed intent; no date, snapshot, contract or claim)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://blockchainreporter.net/polymarket-pre-token-airdrop-activity-strategy/",
+   "https://www.polysyncer.com/blog/polymarket-airdrop-2026"
+  ],
+  "note": "No POLY token live; CMO confirmed in Oct 2025 'there will be a token, there will be an airdrop' after the US relaunch and POLY trademarks were filed Feb 2026, but the help center still says no token/airdrop plans announced and there is no date, snapshot or contract."
+ },
+ "sentora-curator": {
+  "existing_token": null,
+  "parent_project": "Sentora",
+  "target_reward_asset": "yield only",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://defillama.com/protocol/sentora-curator"
+  ],
+  "note": "Sentora (formed 2025 from IntoTheBlock + Trident Digital) has no token and curates Morpho/Kamino/Euler/Upshift vaults; SENT belongs to unrelated Sentient and an alleged 'SENT-GOV' token is unverified."
+ },
+ "solv-strategies": {
+  "existing_token": "SOLV (Solv Protocol)",
+  "parent_project": "Solv Protocol",
+  "target_reward_asset": "SOLV (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "http://binance.com/en-PH/academy/articles/what-is-solv-protocol-solv",
+   "https://Coinpaprika.com/coin/solv-solv-protocol"
+  ],
+  "note": "Solv Strategies is a Solv Protocol product; SOLV is its governance token trading at ~$0.0041 (rank #866, ~$6.04M mcap, Binance-listed Jan 2025), while unrelated SolvScore $SOLV on Base is a different token."
+ },
+ "stellar-defi-hub": {
+  "existing_token": null,
+  "parent_project": "Sentora",
+  "target_reward_asset": "yield only (rewards in Stellar assets)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://defillama.com/protocol/stellar-defi-hub"
+  ],
+  "note": "DefiLlama lists it as 'Part of Sentora'; it is a Stellar vault farm (~$63M TVL) and Sentora itself has no token, so XLM (the chain asset) is not its parent token."
+ },
+ "theo-network-thusd": {
+  "existing_token": null,
+  "parent_project": "Theo",
+  "target_reward_asset": "future token, not yet issued (farmer earns thUSD/sthUSD yield)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://defillama.com/protocol/theo-network-thusd",
+   "https://forecast.agenticlearning.ai/scans/v2/7424"
+  ],
+  "note": "thUSD is Theo's own yield-bearing stablecoin (~$139M, backed by thBILL + hedged gold carry) and no THEO governance token exists or has a TGE date; per the audit's product-token rule the stablecoin itself does not kill the governance-launch thesis."
+ },
+ "usdcx": {
+  "existing_token": "USDC (Circle)",
+  "parent_project": "Circle (xReserve)",
+  "target_reward_asset": "USDC (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://developers.circle.com/xreserve/references/supported-blockchains-and-domains",
+   "https://coinmarketcap.com/currencies/usdcx-canton/"
+  ],
+  "note": "USDCx is Circle xReserve's 1:1 USDC-backed stablecoin (Canton/Cardano/Movement variants); DefiLlama lists it as part of Circle, issuer of USDC."
+ },
+ "plume-vaults": {
+  "existing_token": "PLUME (Plume Network)",
+  "parent_project": "Plume Network",
+  "target_reward_asset": "PLUME (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://defillama.com/protocol/plume-vaults"
+  ],
+  "note": "Plume Vaults (formerly Nest) are Plume Network's flagship RWA vaults; PLUME trades on Binance (~$0.0106) as gas/staking/governance token."
+ },
+ "ember": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "yield only (vault receipt tokens eEARN/eXAU/eXAG)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://www.alchemy.com/dapps/ember-protocol"
+  ],
+  "note": "Vault platform incubated by Bluefin/Bluewater Labs (Sui, then EVM) with no governance token found; receipt tokens eEARN/eXAU/eXAG are vault shares, and unrelated EMBER tokens exist on Base and Solana."
+ },
+ "tori-finance": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "future token, not yet issued (farmer earns trUSD/strUSD yield)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://cryptonist.co/data/protocols/tori-finance/"
+  ],
+  "note": "trUSD is Tori's synthetic dollar (~$73.3M, staked as strUSD) with no TORI governance token; TORI belongs to unrelated Teritori Network."
+ },
+ "axis": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "future token, not yet issued (public token sale planned in 2026; USDx/sUSDx yield)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://defillama.com/protocol/axis"
+  ],
+  "note": "DefiLlama's axis slug is Axis (axis.to, Coordinate Labs): synthetic dollar USDx + staked sUSDx, ~$78M TVL, public token sale planned in 2026 but no governance token launched; do not conflate with Axis Solana ETF ($MAXIS) or Axis Robotics (Binance Alpha)."
+ },
+ "opentrade": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "yield only",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://dappsatlas.com/dapp/opentrade",
+   "https://build.avax.network/integrations/opentrade"
+  ],
+  "note": "No native token (DefiLlama shows none); spun out of Circle and backed by Circle/a16z, but it is an independent company and Circle's USDC does not accrue from OpenTrade, so spinout lineage alone does not make it a parent-token case."
+ },
+ "anemoy-capital": {
+  "existing_token": "CFG (Centrifuge)",
+  "parent_project": "Centrifuge",
+  "target_reward_asset": "CFG (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://DeFiLlama.com/protocol/anemoy-capital"
+  ],
+  "note": "Anemoy is Centrifuge's asset-management arm ('powered by Centrifuge' per DefiLlama; funds JAAA, JTRSY, ACRDX, SPXA) and all value accrues to CFG, Centrifuge's governance token."
+ },
+ "symbiotic": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "points (no cash value per terms)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://kanalcoin.com/symbiotic-review-2026"
+  ],
+  "note": "No token, no TGE announced and no token contract; points program since 11 June 2024 (Core V2 July 2026) with points explicitly carrying no cash or monetary value per terms."
+ },
+ "usdd": {
+  "existing_token": "TRX (TRON)",
+  "parent_project": "TRON DAO Reserve / TRON",
+  "target_reward_asset": "TRX (parent chain token) / USDD yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://www.diadata.org/map/global-stablecoins/stablecoin/usdd/",
+   "https://eco.com/support/en/articles/12257504-what-is-usdd-tron-s-stablecoin-and-its-depeg-history"
+  ],
+  "note": "USDD is TRON DAO Reserve's over-collateralized stablecoin (launched 5 May 2022, relaunched as USDD 2.0 Jan 2025, ~1.3-1.5B supply) whose mint/burn loop runs on TRX, the TRON native token, so the parent ecosystem already has a tradable token."
+ },
+ "rockawayx": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "yield only (vault share tokens roxUSDCy etc. are ERC-4626 receipts)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://altvaults.com/registry/d-1-0x2ca22cb25558fa2018ecb1ce4ed8af92ee7ea423",
+   "https://cryptonist.co/data/protocols/"
+  ],
+  "note": "Risk curator / on-chain asset manager (Morpho vaults) with no native or governance token; vault shares like roxUSDCy are ERC-4626 receipts, not a protocol token."
+ },
+ "origami-finance": {
+  "existing_token": "OGMI (Origami Finance)",
+  "parent_project": "Origami Finance",
+  "target_reward_asset": "OGMI (protocol token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://www.traderindicators.net/crypto/tokens/origami",
+   "https://yearbull.com/origami-hohm/"
+  ],
+  "note": "RE-CHECKED 2026-12-01 by the build coordinator: a second source (YearBull) confirms Origami Finance is a live tokenised leverage protocol with a trading token (Origami hOHM, ~$20M mcap). PARENT_TOKEN stands on two sources now."
+ },
+ "upshift": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "points (Season 2; TGE unconfirmed)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://coinlaunch.space/projects/upshift-finance/"
+  ],
+  "note": "No token: ticker N/A, no TGE or airdrop confirmed as of Sep 2026, points Season 2 live; a Notion '[PRIVILEGED] Upshift tokenomics' doc describing $SHIFT/$stSHIFT is a design doc, not evidence of a live token, and unrelated SHIFT tokens trade on Solana."
+ },
+ "saturn": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "future token, not yet issued (farmer earns USDat/sUSDat yield)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://www.cryptonequity.com/airdrops/?lang=sg&status=Confirmed",
+   "https://insidebitcoins.com/crypto/defi/chain/ethereum"
+  ],
+  "note": "Saturn issues USDat (fully-collateralized stablecoin, 1:1 PYUSDx/M0 backing after the 19 Aug 2026 upgrade) plus sUSDat yield vault (~11% target) with no governance token found; listed as a confirmed pre-TGE protocol."
+ },
+ "onre": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "points (no monetary value, not transferable) / future token",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://www.cryptonequity.com/airdrops/?lang=sg&status=Confirmed"
+  ],
+  "note": "No governance or protocol token; product is ONyc, a yield-bearing reinsurance dollar asset (~$262-293M), and its points have no monetary value, are not transferable and represent no entitlement to tokens; not Re Protocol ($RE launched 18 June 2026, a separate project)."
+ },
+ "b14g": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "yield only (CORE/BTC dual-staking rewards)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://defillama.com/protocol/b14g?tvl=false&events=false&fees=true",
+   "https://www.diadata.org/map/defi-vaults-lending/protocol/b14g/"
+  ],
+  "note": "Modular dual-staking layer for Bitcoin on Bitcoin/CORE/Babylon Genesis (~$130M TVL) with no governance token found; farmers earn CORE/BTC staking yield, and the 'native token' in its docs is the secured protocol's token, not b14g's."
+ },
+ "arrakis-modular": {
+  "existing_token": null,
+  "parent_project": "Arrakis Finance",
+  "target_reward_asset": "yield only (LP fees)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://defillama.com/protocol/arrakis-modular"
+  ],
+  "note": "No native token (DefiLlama token field none); originated as G-UNI inside Gelato Network and spun out as an independent DAO, but Gelato lineage alone is not parentage and no GEL accrual from Arrakis was verified."
+ },
+ "r25": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "future token, not yet issued (farmer earns rcUSD yield)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://www.cryptonequity.com/airdrops/?lang=sg&status=Confirmed",
+   "https://swanbluechip.com/rwa/"
+  ],
+  "note": "No R25 governance token found; products are rcUSD, rcUSDp (Sui) and rcUSD+ (Polygon), yield-bearing RWA-backed stablecoins; listed as a confirmed pre-TGE protocol."
+ },
+ "lofty": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "yield only (daily rental income)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://cryptonist.co/data/categories/rwa/",
+   "https://coinmag.org/airdrops"
+  ],
+  "note": "No protocol governance token found; fractional real-estate marketplace on Algorand where each property is a DAO-LLC with its own $50 tokens paying daily rental income, and ALGO is the chain token, not Lofty's parent token."
+ },
+ "drakewell": {
+  "existing_token": null,
+  "parent_project": null,
+  "target_reward_asset": "future token, not yet issued (farmer earns USDdw/SPYdw yield)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://cryptobriefing.com/jusd-finance-becomes-drakewell-and-introduces-spydw-a-hedged-spy-portfolio/"
+  ],
+  "note": "Formerly JUSD Finance, rebranded 10 Nov 2026; issuer of on-chain structured products (USDdw fixed-yield token, SPYdw hedged S&P 500 token, >$25M deposits) backed by JPEG Trading, with no governance token found."
+ },
+ "theo-network-thbill": {
+  "existing_token": null,
+  "parent_project": "Theo",
+  "target_reward_asset": "future token, not yet issued (farmer earns thBILL yield)",
+  "eligibility": "ELIGIBLE",
+  "sources": [
+   "https://defillama.com/protocol/theo-network-thbill"
+  ],
+  "note": "thBILL is Theo's tokenized short-duration Treasury fund token (~$60.16M on-chain AUM, ~$1.05) and, like thUSD, a product token rather than a governance token; no THEO token exists."
+ },
+ "flux-finance": {
+  "existing_token": "ONDO (Ondo Finance)",
+  "parent_project": "Ondo Finance",
+  "target_reward_asset": "ONDO (parent token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://www.coindesk.com/price/ondo"
+  ],
+  "note": "Flux Finance is a Compound V2-fork lending protocol built by Ondo Finance and governed by the Ondo DAO; ONDO trades at ~$0.27-0.30 (~$1.35B mcap, 10B supply) and governs Flux directly."
+ },
+ "sygnum-fiusd-liquidity-fund": {
+  "existing_token": "FIUSD (Sygnum FIUSD Liquidity Fund)",
+  "parent_project": "Sygnum Bank / Fidelity International",
+  "target_reward_asset": "FIUSD (fund share token) / yield",
+  "eligibility": "PARENT_TOKEN",
+  "sources": [
+   "https://www.coingecko.com/en/coins/sygnum-fiusd-liquidity-fund",
+   "https://dappsatlas.com/dapp/sygnum-fiusd-liquidity-fund"
+  ],
+  "note": "FIUSD is a permissioned security token issued by Sygnum Bank representing units of Fidelity's Institutional Liquidity Fund (~$48.46M mcap, ~3,998 tokens at ~$12,121, 24h volume $0); the fund share itself is the tradable token, so no governance launch is plausible."
+ },
+ "binaryx-platform": {
+  "eligibility": "PARENT_TOKEN",
+  "existing_token": "BNRX (Binaryx Platform)",
+  "note": "BNRX is Binaryx Platform's own platform token on Polygon (AlphaGrowth confirms 'Binaryx Platform has a token: BNRX'); DefiLlama's methodology says 70% of platform revenue is distributed to BNRX stakers (holders revenue $1,111 in Nov 2026), so the protocol token already exists and accrues revenue. Do not confuse with BNX (BinaryX GameFi, rebranded to Four/FORM) — a different project.",
+  "parent_project": "Binaryx Platform",
+  "sources": [
+   "https://DeFiLlama.com/protocol/binaryx-platform",
+   "https://alphagrowth.io/binaryx-hv6"
+  ],
+  "target_reward_asset": "BNRX (protocol token) / yield"
+ },
+ "estate-protocol": {
+  "eligibility": "ELIGIBLE",
+  "existing_token": null,
+  "note": "No governance token: the DefiLlama listing form left 'Token address and ticker if any' blank, and CanHav tracks 0 coins for it. The tokens that exist are per-property ST-20/ERC-20 security tokens paying monthly rent in USDC (like the Lofty precedent) — the product being farmed, not a protocol token.",
+  "parent_project": "Estate Protocol",
+  "sources": [
+   "https://github.com/DefiLlama/DefiLlama-Adapters/pull/11837",
+   "https://www.canhav.co/networks/estate-protocol?tab=agent-skills"
+  ],
+  "target_reward_asset": "yield only (rental income in USDC via per-property tokens)"
+ },
+ "gauntlet": {
+  "eligibility": "ELIGIBLE",
+  "existing_token": null,
+  "note": "Gauntlet has no token: a private New York risk-management firm (founded 2018, $125M Series C from SBI Holdings, July 2026) whose Morpho/Kamino vaults issue ERC-4626 vault shares, not a company token. MORPHO is the underlying lending infra, not a parent — Gauntlet is an independent curator, so no parent token accrues from it.",
+  "parent_project": "Gauntlet",
+  "sources": [
+   "https://blog.web3wagmi.com/gauntlet-guide",
+   "https://dappsatlas.com/dapp/gauntlet"
+  ],
+  "target_reward_asset": "yield only (no token or points program announced)"
+ },
+ "hive-protocol": {
+  "eligibility": "PARENT_TOKEN",
+  "existing_token": "B2 (B² Network / BSquared)",
+  "note": "DefiLlama's hive-protocol is NOT the Hive blockchain: it is B² Network's BTC staking on BSquared ('Stake BTC, safeguard B², and receive $B2 Tokens'). B2 already trades at ~$0.40 (~$16.6M mcap, ~$3.6M 24h volume, listed on Bitget/MEXC/Gate/KuCoin/Kraken), so farmers earn the live parent token, not a new launch.",
+  "parent_project": "B² Network (BSquared)",
+  "sources": [
+   "https://defillama.com/protocol/hive-protocol",
+   "https://www.coinglass.com/currencies/B2"
+  ],
+  "target_reward_asset": "B2 (parent token) / yield"
+ },
+ "nonce-capital": {
+  "eligibility": "ELIGIBLE",
+  "existing_token": null,
+  "note": "No token yet: CryptonEquity lists Nonce Capital as a Confirmed pre-TGE airdrop (PRE-TGE TVL $473.88M) and 0xzx lists it under 'protocols with real TVL and no token yet' ($469M). Risk curator (listed on DefiLlama 2026-09-30) managing ether.fi Liquid vaults and Midas tokenized funds; no points program confirmed, only the pre-TGE status.",
+  "parent_project": "Nonce Capital",
+  "sources": [
+   "https://www.cryptonequity.com/airdrops/?status=Confirmed",
+   "https://0xzx.com/en/drops"
+  ],
+  "target_reward_asset": "future token, not yet issued (pre-TGE; no points program confirmed)"
+ },
+ "predict-fun": {
+  "eligibility": "ELIGIBLE",
+  "existing_token": null,
+  "note": "PREDICT is announced but NOT launched: tokenomics published 28 Oct 2026 (1B fixed supply, 16% / 160M at TGE, Season 1 airdrop 70M = 7%), but the TGE was postponed twice — first from 30 Oct, then again on 17 Nov, one day before the rescheduled 18 Nov launch — now targeting '2 to 4 weeks' (~1-15 Dec 2026, no confirmed date). Only Binance pre-market perpetuals trade (~$1.09-1.13, ~$11M OI); there is no spot market yet, so aggregator pages showing a spot price/circulating supply are stale pre-market data.",
+  "parent_project": "Predict.fun",
+  "sources": [
+   "https://www.bitrue.com/blog/predict-fun-token-launch",
+   "https://www.cryptolunar.com/token-launches-and-tges/"
+  ],
+  "target_reward_asset": "future PREDICT token (Season 1 airdrop 70M PREDICT; TGE postponed to ~1-15 Dec 2026)"
+ },
+ "steakhouse-financial": {
+  "eligibility": "ELIGIBLE",
+  "existing_token": null,
+  "note": "No token: the largest Morpho risk curator (~$2.46-2.76B TVL, behind Coinbase DeFi Lend USDC vaults and Robinhood Earn) is a Swiss curation/advisory firm — 'Steakhouse has disclosed no venture funding and has no token' (web3wagmi); DappsAtlas likewise states 'No native token exists'. Vault depositors earn yield/fees only; MORPHO is the underlying protocol, not a parent token.",
+  "parent_project": "Steakhouse Financial",
+  "sources": [
+   "https://blog.web3wagmi.com/steakhouse-financial-guide",
+   "https://dappsatlas.com/dapp/steakhouse-financial"
+  ],
+  "target_reward_asset": "yield only (no token or points program announced)"
+ }
+}

@@ -1,10 +1,12 @@
-// Token Radar v3 entry (Node 22, standard library only).
+// Token Radar v4 entry (Node 22, standard library only).
 //
 // Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores every
-// early protocol with model v3 (radar-3: ridge value x empirical-Bayes odds - cost), writes
-// the ranked board to /output/board.json, the dashboard data to /output/data.js, copies
-// dashboard/ and screenshots/ to /output, and writes /output/dossier.json with the vendored
-// make.fun library (vendor/makefun-board.ts, byte for byte the scorer's own copy).
+// early protocol with model v4 (radar-4: uncertainty-adjusted odds x value - cost, with a
+// manual identity audit in lib/audit.json, a CONDITIONAL tier, a champion/challenger
+// benchmark and a threshold grid), writes the ranked board to /output/board.json, the
+// dashboard data to /output/data.js, copies dashboard/ and screenshots/ to /output, and
+// writes /output/dossier.json with the vendored make.fun library (vendor/makefun-board.ts,
+// byte for byte the scorer's own copy).
 //
 // The model builds the pipeline twice inside one run and refuses to continue unless the two
 // boards are identical; the board sha256 is printed in the dashboard's integrity strip.
@@ -109,12 +111,12 @@ writeFileSync(
   }),
 );
 
-const skipN = board.length - radar.kpis.farm_rows - radar.lanes.watch;
+const k = radar.kpis;
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ` +
     `${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside), ` +
-    `${radar.kpis.farm_rows} FARM / ${radar.lanes.watch} WATCH / ${skipN} SKIP, ` +
-    `board sha256 ${radar.board_sha256.slice(0, 8)}\n` +
+    `${k.farm_rows} FARM / ${k.conditional_rows} CONDITIONAL / ${k.watch_rows} WATCH / ${k.skip_rows} SKIP, ` +
+    `champion ${radar.benchmark.champion}, board sha256 ${radar.board_sha256.slice(0, 8)}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ` +
     `${join(out, 'dashboard')} (3 files), ${join(out, 'screenshots')} (${shots.length} images) ` +
     `and ${join(out, 'dossier.json')}\n`,
