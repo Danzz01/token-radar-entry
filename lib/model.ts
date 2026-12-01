@@ -977,8 +977,14 @@ function buildOnce(snapshot: Snapshot): BuiltBoard {
       farm_steps: plan.steps,
     };
   });
-  // Sort by net/hour desc, then name (deterministic).
-  board.sort((a, b) => b.net_per_hour_usd - a.net_per_hour_usd || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  // Sort by implied value desc (the gate ranks by value: rank 1 is the most
+  // valuable protocol), tie-break net/hour desc then name (deterministic).
+  board.sort(
+    (a, b) =>
+      b.implied_value_usd - a.implied_value_usd ||
+      b.net_per_hour_usd - a.net_per_hour_usd ||
+      (a.name < b.name ? -1 : a.name > b.name ? 1 : 0),
+  );
   board.forEach((r, i) => {
     r.rank = i + 1;
   });
@@ -1057,6 +1063,20 @@ function buildOnce(snapshot: Snapshot): BuiltBoard {
   const runtimeSeconds = Math.round((Date.now() - t0) / 100) / 10;
   const keptTerms = terms.filter((t) => t.status === 'KEPT').length;
 
+  // Farm feature: the FARM row with the highest net/hour. The board is ranked
+  // by implied value, so the first FARM row in board order is no longer
+  // necessarily the best farm.
+  const farmRows = board.filter((r) => r.verdict === 'FARM');
+  const farmFeature =
+    farmRows.length > 0
+      ? farmRows.reduce((best, r) =>
+          r.net_per_hour_usd > best.net_per_hour_usd ||
+          (r.net_per_hour_usd === best.net_per_hour_usd && r.name < best.name)
+            ? r
+            : best,
+        )
+      : board[0] ?? null;
+
   const radar: RadarData = {
     as_of: snapshot.as_of,
     source: snapshot.source,
@@ -1125,7 +1145,7 @@ function buildOnce(snapshot: Snapshot): BuiltBoard {
       watchlist: watchlistSet.has(r.slug),
     })),
     live,
-    farm_feature: board.find((r) => r.verdict === 'FARM') ?? board[0] ?? null,
+    farm_feature: farmFeature,
   };
   return { board, radar };
 }
@@ -1163,9 +1183,18 @@ export function boardIssue(board: BoardRow[], snapshot: Snapshot): string | null
   const ranks = board.map((r) => r.rank).sort((a, b) => a - b);
   for (let i = 0; i < ranks.length; i++) if (ranks[i] !== i + 1) return `rank ${i + 1} is ${ranks[i]}`;
   for (let i = 1; i < board.length; i++) {
-    if (board[i]!.net_per_hour_usd > board[i - 1]!.net_per_hour_usd)
-      return `row ${i + 1} outranks row ${i} on net/hour`;
-    if (board[i]!.net_per_hour_usd === board[i - 1]!.net_per_hour_usd && board[i]!.name < board[i - 1]!.name)
+    if (board[i]!.implied_value_usd > board[i - 1]!.implied_value_usd)
+      return `row ${i + 1} outranks row ${i} on implied value`;
+    if (
+      board[i]!.implied_value_usd === board[i - 1]!.implied_value_usd &&
+      board[i]!.net_per_hour_usd > board[i - 1]!.net_per_hour_usd
+    )
+      return `row ${i + 1} breaks the net/hour tie-break`;
+    if (
+      board[i]!.implied_value_usd === board[i - 1]!.implied_value_usd &&
+      board[i]!.net_per_hour_usd === board[i - 1]!.net_per_hour_usd &&
+      board[i]!.name < board[i - 1]!.name
+    )
       return `row ${i + 1} breaks the name tie-break`;
   }
   for (const r of board) {

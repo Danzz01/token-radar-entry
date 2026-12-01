@@ -23,7 +23,7 @@
   function fmt(n, d) { return n == null ? '—' : Number(n).toFixed(d == null ? 2 : d); }
 
   // ---- view 1: radar ----
-  $('concl-radar').textContent = 'Bottom line: the value model beats the category-median baseline held-out (LOO ×3.64 vs ×4.89), so the board ranks by net/hour, not by size alone.';
+  $('concl-radar').textContent = 'Bottom line: the value model beats the category-median baseline held-out (LOO ×3.64 vs ×4.89); the board ranks by implied value, and the Top 12 below are the best farms by net/hour.';
   $('strip').innerHTML = D.strip.map(function (c) {
     return '<div class="cell' + (c.ok ? '' : ' bad') + '"><div class="l">' + esc(c.label) + '</div><div class="v">' + esc(c.value) + '</div></div>';
   }).join('');
@@ -31,12 +31,17 @@
     '<div class="kpi"><div class="l">Farm rows</div><div class="v">' + D.kpis.farm_rows + '</div><div class="s">of ' + D.board_size + ' board rows · ' + D.lanes.watch + ' WATCH · ' + (D.board_size - D.kpis.farm_rows - D.lanes.watch) + ' SKIP</div></div>' +
     '<div class="kpi"><div class="l">Total EV (FARM + WATCH)</div><div class="v">' + money(D.kpis.total_ev_usd) + '</div><div class="s">per-wallet expected value, after all costs</div></div>' +
     '<div class="kpi"><div class="l">Median net / hour</div><div class="v">$' + fmt(D.kpis.median_net_per_hour_usd, 0) + '</div><div class="s">board median · FARM bar is $25/h at odds ≥ 0.25</div></div>';
-  var top = D.rows.slice(0, 12);
+  // Top 12 by net/hour: the board is ranked by implied value, so sort here
+  // (net/hour desc, then name) instead of taking board order. The "#" column
+  // stays the board (implied-value) rank.
+  var top = D.rows.slice().sort(function (a, b) {
+    return b.net_per_hour_usd - a.net_per_hour_usd || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  }).slice(0, 12);
   $('top12').innerHTML = '<h3>Top 12 by net/hour</h3><table><thead><tr><th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Implied value</th><th class="num">Odds</th><th class="num">EV</th><th class="num">Net/h</th><th>Verdict</th></tr></thead><tbody>' +
     top.map(function (r) {
       return '<tr><td class="num">' + r.rank + '</td><td><b>' + esc(r.name) + '</b>' + (r.watchlist ? ' ★' : '') + '</td><td>' + esc(r.category || '—') + '</td><td class="num">' + money(r.tvl_usd) + '</td><td class="num">' + money(r.implied_value_usd) + '</td><td class="num">' + fmt(r.p_launch) + '</td><td class="num">' + money(r.ev_usd) + '</td><td class="num"><b>' + fmt(r.net_per_hour_usd, 0) + '</b></td><td><span class="tag ' + r.verdict + '">' + r.verdict + '</span></td></tr>';
     }).join('') + '</tbody></table>';
-  $('foot-radar').textContent = 'Board: ' + D.board_size + ' rows (40/40 watchlist + ' + D.early_size + ' early), ranked by net/hour, then name. Implied value is a model estimate (ridge on 128 peers), never a promise. Snapshot ' + D.as_of + ' · ' + D.source + '.';
+  $('foot-radar').textContent = 'Board: ' + D.board_size + ' rows (40/40 watchlist + ' + D.early_size + ' early), ranked by implied value, then net/hour, then name. Implied value is a model estimate (ridge on 128 peers), never a promise. Snapshot ' + D.as_of + ' · ' + D.source + '.';
 
   // ---- view 2: evidence ----
   $('concl-evidence').textContent = 'Bottom line: the odds are honest but weak (LOO AUC 0.63, max calibration error 0.03), so verdicts rest on the held-out tests above, not on confidence.';

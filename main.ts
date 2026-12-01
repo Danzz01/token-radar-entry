@@ -59,7 +59,14 @@ if (issue !== null) {
 }
 
 mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
+// The gate reads farm_steps as an array of STRINGS (3-12 per row, 20-600
+// chars). Internally the model keeps them as objects (text + cost + hours)
+// for the cost/hours sums in boardIssue; only the board.json serialization
+// flattens them to their texts. Every other row field is unchanged.
+const boardJson = {
+  rows: board.map((r) => ({ ...r, farm_steps: r.farm_steps.map((s) => s.text) })),
+};
+writeFileSync(join(out, 'board.json'), `${JSON.stringify(boardJson)}\n`);
 writeFileSync(join(out, 'data.js'), dataScript(radar));
 
 /** Copy one directory's regular files into `to`, skipping names that start with a dot. */
