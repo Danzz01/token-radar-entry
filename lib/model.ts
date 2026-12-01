@@ -1097,8 +1097,8 @@ function buildOnce(snapshot: Snapshot): BuiltBoard {
       prior_m0: odds.priorM0,
       auc_loo: Math.round(odds.aucLoo * 1000) / 1000,
       calibration_max_err: Math.round(odds.calibrationMaxErr * 1000) / 1000,
-      cells: odds.cells.slice(0, 24),
-      by_age_band: odds.byAgeBand,
+      cells: odds.cells.slice(0, 24).map((c) => ({ category: c.category, age_band: c.ageBand, n: c.n, k: c.k, rate_eb: c.rateEb })),
+      by_age_band: odds.byAgeBand.map((b) => ({ band: b.band, n: b.n, k: b.k, rate_eb: b.rateEb })),
     },
     assumptions: [
       `Airdrop allocation ${Math.round(AIRDROP_SHARE * 100)}% of implied value (assumption)`,
