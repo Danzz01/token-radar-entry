@@ -9,9 +9,12 @@
 // The model builds the pipeline twice inside one run and refuses to continue unless the two
 // boards are identical; the board sha256 is printed in the dashboard's integrity strip.
 //
-// SCREENSHOT NOTE: the 3 screenshots in screenshots/ are PLACEHOLDERS from the starter kit.
-// Fresh screenshots of THIS dashboard (views #radar, #evidence, #farm at 1440x900, JPEG) must
-// replace them before any submission, or the dossier stays over the 600 KB tie-break target.
+// SCREENSHOT NOTE: screenshots/ holds 3 real JPEGs shot from THIS dashboard
+// (views #radar, #evidence, #farm at 1440x900, quality 65 — q70 pushed the
+// dossier over the 600 KB target, q65 keeps the text legible). Keep them in
+// sync with the dashboard: re-shoot after any dashboard change, then re-run
+// main.ts so dossier.json stays current (target <600 KB for the
+// artifact_bytes tie-break; hard cap 1.5 MiB).
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p /tmp/radar-out && MAKEFUN_OUTPUT_DIR=/tmp/radar-out node main.ts --input /path/to/snapshot.json

@@ -33,8 +33,24 @@ Output: `board.json`, `data.js`, `dashboard/`, `screenshots/`, `dossier.json`.
 
 ## Screenshots
 
-The three screenshots in `screenshots/` are placeholders from the starter until fresh renders
-of this dashboard (views `#radar`, `#evidence`, `#farm` at 1440×900) replace them before submission.
+The three screenshots in `screenshots/` are real JPEG renders of this dashboard
+(views `#radar`, `#evidence`, `#farm` at 1440×900, quality 65 — q70 pushed the
+dossier over the 600 KB target; q65 keeps the text legible), shot headless
+with `/tmp/radar-shots/shoot.mjs`. Re-shoot after any dashboard change, then
+re-run `main.ts` so `dossier.json` stays current (target <600 KB for the
+`artifact_bytes` tie-break; hard cap 1.5 MiB).
+
+## Render check
+
+Before screenshotting, run the automated render check against a generated
+output dir — it fails on empty odds bars (`×–`), `NaN`, `undefined`, an empty
+table, a zero-width bar, a cropped view, or a missing Top 12 / watchlist row:
+
+```bash
+node scripts/render-check.mjs out/dashboard/index.html
+```
+
+Exit code 0 = PASS, 1 = FAIL.
 
 ## License
 
