@@ -42,7 +42,7 @@
     ', conservative net ≥ $' + G.cons_net + '/h (value ' + G.value_scenario + ', evidence ' + G.evidence +
     '). Downside: ' + (allDownside ? 'every FARM row loses money in its P10 case' : 'see the P10 column in the cards') + '. As of ' + D.as_of + '.';
   $('strip').innerHTML = '<p class="strip-line">' + D.strip.map(function (c) {
-    return '<span class="' + (c.ok ? 'ok' : 'bad') + '"><b>' + esc(c.label) + ':</b> ' + esc(c.value) + '</span>';
+    return '<span class="' + (c.ok === true ? 'ok' : c.ok === false ? 'bad' : 'neutral') + '"><b>' + esc(c.label) + ':</b> ' + esc(c.value) + '</span>';
   }).join(' · ') + '</p>';
   $('kpis').innerHTML =
     '<div class="kpi"><div class="l">FARM rows</div><div class="v">' + K.farm_rows + '</div><div class="s">of ' + D.board_size + ' rows · ' + K.conditional_rows + ' COND · ' + K.watch_rows + ' WATCH · ' + K.skip_rows + ' SKIP</div></div>' +

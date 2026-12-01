@@ -14,6 +14,8 @@ h2{font-size:19px;margin-bottom:6px}h3{font-size:13px;margin:6px 0 3px}
 .strip-line{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;margin:8px 0;line-height:1.4}
 .strip-line b{color:var(--muted);font-weight:600}
 .strip-line .bad b{color:var(--red)}
+/* neutral: a stated cap, not a measured check — plain text, no pass/fail color */
+.strip-line .neutral b{color:var(--muted)}
 /* KPIs: 5 cells (recommendation strip) */
 #kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px}
 .kpi{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 10px}

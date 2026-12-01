@@ -18,9 +18,9 @@ and writes a ranked board, a static dashboard, and a dossier.
   Verdicts: FARM (net ≥ $25/h and odds ≥ 0.25), WATCH (EV > 0 or odds ≥ 0.15), SKIP (else).
 - **Board:** 178 rows — 40/40 watchlist plus every below-floor early protocol. Lanes total 758.
   Result: 5 FARM / 111 WATCH / 62 SKIP; median net/hour $9.66; total EV $9,715.
-- **Integrity strip:** 8 cells on the dashboard, all computed at runtime (758/758 accounted,
+- **Integrity strip:** 8 cells on the dashboard (758/758 accounted,
   40/40 watchlist, change_7d read as percent, determinism sha256, held-out terms, odds calibration,
-  runtime, board size). The pipeline runs twice and requires identical boards.
+  runtime cap, board size). The pipeline runs twice and requires identical boards.
 
 ## Run
 
@@ -28,7 +28,7 @@ and writes a ranked board, a static dashboard, and a dossier.
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input /path/to/snapshot.json
 ```
 
-Node 22, standard library only, no network. Runtime is a few seconds (limit 120s).
+Node 22, standard library only, no network. Runtime limit 120s.
 Output: `board.json`, `data.js`, `dashboard/`, `screenshots/`, `dossier.json`.
 
 ## Screenshots

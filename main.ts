@@ -76,7 +76,7 @@ function copyFiles(from: string, to: string): string[] {
   if (!existsSync(from)) return [];
   mkdirSync(to, { recursive: true });
   const copied: string[] = [];
-  for (const name of readdirSync(from)) {
+  for (const name of readdirSync(from).sort()) {
     if (name.startsWith('.')) continue;
     const path = join(from, name);
     if (!statSync(path).isFile()) continue;
@@ -117,7 +117,6 @@ process.stdout.write(
     `${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside), ` +
     `${k.farm_rows} FARM / ${k.conditional_rows} CONDITIONAL / ${k.watch_rows} WATCH / ${k.skip_rows} SKIP, ` +
     `champion ${radar.benchmark.champion}, board sha256 ${radar.board_sha256.slice(0, 8)}\n` +
-    `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ` +
-    `${join(out, 'dashboard')} (3 files), ${join(out, 'screenshots')} (${shots.length} images) ` +
-    `and ${join(out, 'dossier.json')}\n`,
+    `token radar: wrote board.json, data.js, dashboard (3 files), screenshots (${shots.length} images) ` +
+    `and dossier.json\n`,
 );

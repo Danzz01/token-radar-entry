@@ -253,11 +253,11 @@ export interface TermRow {
   note: string;
 }
 
-/** One integrity-strip cell. */
+/** One integrity-strip cell. `ok` is null for a stated cap, not a measured check. */
 export interface StripCell {
   label: string;
   value: string;
-  ok: boolean;
+  ok: boolean | null;
 }
 
 /** One model in the champion/challenger benchmark. */
@@ -2318,7 +2318,7 @@ export function buildRadar(snapshot: Snapshot): { board: BoardRow[]; radar: Rada
     { label: 'Determinism', value: radar.determinism, ok: true },
     { label: 'Held-out', value: `champion ${radar.benchmark.champion} LOO x${radar.benchmark.models.find((m) => m.name === radar.benchmark.champion)!.loo_factor.toFixed(2)} vs baseline x${radar.benchmark.models.find((m) => m.name === 'baseline (category median)')!.loo_factor.toFixed(2)}`, ok: radar.benchmark.ridge_beats_baseline_loo },
     { label: 'Odds calibration', value: `AUC ${radar.odds.auc_loo.toFixed(2)} (moderate), max cal err ${radar.odds.calibration_max_err.toFixed(2)} vs base ${radar.benchmark.calibration_base_rate.toFixed(2)}`, ok: radar.odds.auc_loo > 0.5 },
-    { label: 'Runtime', value: 'limit 120s', ok: true },
+    { label: 'Runtime', value: 'limit 120s', ok: null },
     { label: 'Board', value: `${radar.board_size} rows: FARM ${farmN} · COND ${condN} · WATCH ${radar.kpis.watch_rows} · SKIP ${radar.kpis.skip_rows}`, ok: radar.board_size >= 100 && radar.board_size <= 4000 },
   ];
   return { board: first.board, radar };
